@@ -1,0 +1,17 @@
+{
+  "name": "json-formatter",
+  "version": "1.0.0",
+  "description": "Free JSON Formatter & Validator — paste messy JSON, get clean output instantly.",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx -y http-server . -o"
+  },
+  "keywords": [
+    "json",
+    "formatter",
+    "validator",
+    "parser"
+  ],
+  "author": "Ankit Kumar",
+  "license": "ISC"
+}

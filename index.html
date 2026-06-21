@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Free JSON Formatter & Validator — paste messy JSON, get clean output instantly." />
+  <title>JSON Formatter — Free Online Tool</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <script type="module" src="js/main.js" defer></script>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">{ }</div>
+    <span class="logo-text">JSON<span>Fmt</span></span>
+  </div>
+  <span class="header-badge">Free · No Login · No Limits</span>
+</header>
+
+<main>
+  <div class="hero">
+    <h1>Format & Validate <span>JSON</span> Instantly</h1>
+    <p>Paste raw or minified JSON — get clean, readable output in one click.</p>
+  </div>
+
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <button class="btn-primary" id="formatBtn">▶ Format</button>
+      <button class="btn-ghost" id="minifyBtn">⟵⟶ Minify</button>
+      <button class="btn-ghost" id="clearBtn">✕ Clear</button>
+      <select class="indent-select" id="indentSize">
+        <option value="2">2 spaces</option>
+        <option value="4">4 spaces</option>
+        <option value="1">1 tab</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="editors">
+    <div class="editor-panel">
+      <div class="panel-header">
+        <span class="panel-label">Input</span>
+        <div class="panel-actions">
+          <button class="icon-btn" id="pasteBtn" title="Paste">⊕ Paste</button>
+          <button class="icon-btn" id="clearInputBtn" title="Clear input">✕</button>
+        </div>
+      </div>
+      <textarea
+        id="inputBox"
+        placeholder='Paste your JSON here…&#10;&#10;{"name":"Ankit","role":"Developer","skills":["React","Node.js"]}'
+        spellcheck="false"
+      ></textarea>
+      <div class="status-bar" id="inputStatus">
+        <div class="status-dot" id="inputDot"></div>
+        <span class="status-text" id="inputMsg">Waiting for input</span>
+      </div>
+    </div>
+
+    <div class="editor-panel">
+      <div class="panel-header">
+        <span class="panel-label">Output</span>
+        <div class="panel-actions">
+          <button class="icon-btn" id="copyBtn">⎘ Copy</button>
+          <button class="icon-btn" id="downloadBtn">↓ Download</button>
+        </div>
+      </div>
+      <textarea
+        id="outputBox"
+        placeholder="Formatted output will appear here…"
+        readonly
+        spellcheck="false"
+      ></textarea>
+      <div class="status-bar" id="outputStatus">
+        <div class="status-dot" id="outputDot"></div>
+        <span class="status-text" id="outputMsg">Ready</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats" id="statsBar" style="display:none">
+    <div class="stat">
+      <span class="stat-value" id="statKeys">—</span>
+      <span class="stat-label">Keys</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <span class="stat-value" id="statDepth">—</span>
+      <span class="stat-label">Max Depth</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <span class="stat-value" id="statSize">—</span>
+      <span class="stat-label">Size</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <span class="stat-value" id="statLines">—</span>
+      <span class="stat-label">Lines</span>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-info">
+    Made by <strong>Ankit Kumar</strong> &nbsp;·&nbsp;
+    <a href="mailto:ankit15dec03@gmail.com" style="color: var(--accent); text-decoration:none;">ankit15dec03@gmail.com</a>
+  </div>
+  <a href="https://digitalheroesco.com" target="_blank" rel="noopener" class="built-btn">
+    ⚡ Built for Digital Heroes
+  </a>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+</body>
+</html>
